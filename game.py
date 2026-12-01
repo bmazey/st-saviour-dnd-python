@@ -4,7 +4,7 @@ import time
 from player import Player
 from draw import draw_d20, draw_d6, draw_d4
 
-def print_dramatic_text(text: str, delay=0.1):
+def print_dramatic_text(text: str, delay=0.05):
     for char in text:
         print(char, end='', flush=True)
         time.sleep(delay)
@@ -17,16 +17,37 @@ if __name__ == '__main__':
     # any buffs / debuffs?
     # any critical success / failure?
 
+    name = input('Name: ')
+    print_dramatic_text('Welcome ' + name + ' to the coin flip game!')
+
+    lives = 3
+    flips = 0
+    while lives > 0 and flips < 3:
+        # 1 is heads and 2 is tails
+        r = random.randint(1, 2)
+        call = input('Call heads or tails: ')
+        if r == 1:
+            print('The coin lands on 👩')
+        else:
+            print('The coin lands on 🦅')
+        if call == 'heads' and r == 1:
+            print_dramatic_text('Correct! 😎')
+            flips += 1
+        elif call == 'tails' and r == 2:
+            print_dramatic_text('Correct! 😎')
+            flips += 1
+        else:
+            print_dramatic_text('Incorrect. 😬')
+            lives -= 1
+
+    if lives > 0:
+        print_dramatic_text('Congratulations you win with ' + str(lives) + ' lives left! 💯')
+    else:
+        print_dramatic_text('Sorry -- you lose! 🥀')
+
     # name = input('Name: ')
     # print('Welcome ' + name + ' ...')
 
-    player_1 = Player('Angel Fre', 'Doctor', 10)
-    option = input('Press A to roll advantage or Enter to roll a d20 ')
-    option.lstrip()
-    if option.lower() == 'a':
-        player_1.roll_advantage()
-    else:
-        player_1.roll_d20()
     # roll = player_1.roll_d20()
     # print_dramatic_text(player_1.name + ' rolled a ' + str(roll) + ' ...')
     # player_1.attack()
