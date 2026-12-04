@@ -25,18 +25,8 @@ if __name__ == '__main__':
 
     print('Your name is ' + player_one.name + ' and your role is ' + player_one.role + '.')
 
-    player_two = Player('Scarla', 'Secret Gardner')
-    print('Your name is ' + player_two.name + ' and your role is ' + player_two.role + '.')
-
     print_dramatic_text('Our adventure begins in a shady tavern ...')
 
-    player_one.take_damage(33)
-    player_one.take_damage(66)
-    player_one.take_damage(11)
-
-    player_two.take_damage(4)
-    player_two.take_damage(94)
-    player_two.take_damage(8)
 
     # input('Press Enter to roll a d20. ')
     # roll = random.randint(1, 20)
